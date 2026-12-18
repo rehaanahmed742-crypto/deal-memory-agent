@@ -1,0 +1,18 @@
+Your CRM already knows why the deal is stuck. Your agent probably doesn't.
+
+I built DealMemory, a sales agent with a separate Hindsight memory bank per deal.
+
+Same question, memory off: generic advice you'll forget by lunch.
+Same question, memory on: “LegacySuite renewed at a discount, so pricing is the main blocker.”
+
+What I learned:
+• Retain every call/email as its own bank, not one global soup
+• Recall before you answer, brief, or draft — never guess context
+• Show the retained facts; reps trust what they can inspect
+• A pilot offer lands harder when it answers the real objection
+
+I used Hindsight agent memory because deals are won on week-3 details, not call-1 small talk.
+
+Code: [PASTE YOUR GITHUB REPO URL]
+
+#AIAgents #AI #Hindsight #AgentMemory #LLM

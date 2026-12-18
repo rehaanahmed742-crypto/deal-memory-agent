@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DealMemory — Sales agent that remembers every deal</title>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<header>
+  <div><h1>DealMemory</h1><p>A sales agent that remembers every objection, stakeholder and competitor — across every call.</p></div>
+  <span id="modeBadge" class="badge">loading…</span>
+</header>
+<main>
+  <aside>
+    <h2>Pipeline</h2><div id="deals"></div>
+    <form id="newDeal"><h3>New deal</h3>
+      <input name="company" placeholder="Company" required>
+      <input name="contact" placeholder="Primary contact" required>
+      <input name="role" placeholder="Role">
+      <input name="value" type="number" placeholder="Value $">
+      <button>Add deal</button></form>
+  </aside>
+
+  <section id="center">
+    <div id="dealHead"></div>
+
+    <div class="card highlight">
+      <h2>Before / After — same question, memory on vs off</h2>
+      <div class="row"><input id="compareQ" value="What is this deal's biggest pricing objection?">
+      <button id="compareBtn">Compare</button></div>
+      <div class="cols">
+        <div><h3 class="on">● WITH memory (Hindsight recall)</h3><pre id="withMem">Run a comparison…</pre></div>
+        <div><h3 class="off">● WITHOUT memory (generic)</h3><pre id="withoutMem">Run a comparison…</pre></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Ask the agent</h2>
+      <div class="row"><input id="askQ" placeholder="e.g. Who must approve budget over 30k?">
+      <select id="askMem"><option value="true">Memory ON</option><option value="false">Memory OFF</option></select>
+      <button id="askBtn">Ask</button></div>
+      <pre id="askOut"></pre><div id="recalled"></div>
+    </div>
+
+    <div class="card">
+      <h2>Generated from memory</h2>
+      <div class="row"><button id="briefBtn">Pre-call brief</button><button id="followBtn">Follow-up email</button></div>
+      <pre id="genOut"></pre>
+    </div>
+
+    <div class="card">
+      <h2>Interactions timeline</h2><div id="timeline"></div>
+      <form id="addIx"><h3>Log a call / email — agent will retain it</h3>
+        <input name="kind" value="Call notes"> <input name="when_label" value="Today">
+        <textarea name="text" rows="3" placeholder="e.g. CFO Marc approved budget after security review passed." required></textarea>
+        <button>Retain to memory</button></form>
+    </div>
+  </section>
+
+  <aside>
+    <h2>Memory Inspector</h2><p class="hint">Every fact in this deal's Hindsight bank + live retain/recall events.</p>
+    <div id="memories"></div><h3>Events</h3><div id="events"></div>
+  </aside>
+</main>
+<script src="/static/app.js"></script>
+</body></html>
