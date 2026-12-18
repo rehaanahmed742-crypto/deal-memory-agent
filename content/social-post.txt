@@ -13,6 +13,6 @@ What I learned:
 
 I used Hindsight agent memory because deals are won on week-3 details, not call-1 small talk.
 
-Code: [PASTE YOUR GITHUB REPO URL]
+Code: https://github.com/rehaanahmed742-crypto/deal-memory-agent
 
 #AIAgents #AI #Hindsight #AgentMemory #LLM
