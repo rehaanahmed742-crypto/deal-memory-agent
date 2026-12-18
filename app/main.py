@@ -5,8 +5,10 @@ RECALL from that bank, briefs/follow-ups are composed from recalled facts.
 Memory OFF answers generically (no facts injected) — the before/after demo.
 Optional LLM (Groq, OpenAI-compatible) polishes answers when GROQ_API_KEY set.
 """
-import json, os, urllib.request
+import os
 from pathlib import Path
+
+import httpx
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -33,16 +35,19 @@ def llm(system, user):
     key = os.environ.get("GROQ_API_KEY", "").strip()
     if not key:
         return None
-    body = json.dumps({"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
-                       "messages": [{"role": "system", "content": system},
-                                    {"role": "user", "content": user}],
-                       "temperature": 0.3}).encode()
-    req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
-                                 data=body, headers={"Authorization": f"Bearer {key}",
-                                                     "Content-Type": "application/json"})
     try:
-        with urllib.request.urlopen(req, timeout=25) as r:
-            return json.loads(r.read())["choices"][0]["message"]["content"].strip()
+        # httpx + UA: Groq/Cloudflare rejects urllib's default user-agent with 403.
+        r = httpx.post("https://api.groq.com/openai/v1/chat/completions",
+                       headers={"Authorization": f"Bearer {key}",
+                                "Content-Type": "application/json",
+                                "User-Agent": "Mozilla/5.0"},
+                       json={"model": os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b"),
+                             "messages": [{"role": "system", "content": system},
+                                          {"role": "user", "content": user}],
+                             "temperature": 0.3}, timeout=25)
+        if r.status_code != 200:
+            return None  # fall back to extractive answer, never fail the demo
+        return r.json()["choices"][0]["message"]["content"].strip()
     except Exception:
         return None  # fall back to extractive answer, never fail the demo
 
