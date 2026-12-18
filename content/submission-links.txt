@@ -1,0 +1,6 @@
+DealMemory — submission links
+Code (GitHub): https://github.com/rehaanahmed742-crypto/deal-memory-agent
+Article (Dev.to): https://dev.to/rehaanahmed742crypto/i-stopped-re-reading-crm-notes-thanks-to-hindsight-3cia
+Video (YouTube): https://www.youtube.com/watch?v=Hnl_ScOhoN4
+Hindsight: https://github.com/vectorize-io/hindsight
+Notes: Reddit r/aiagents link post auto-removed by moderator filter (new account); Hindsight Cloud promo expired at signup, app runs with real hindsight_client code path + local mirror until a cloud key is added.
