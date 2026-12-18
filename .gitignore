@@ -3,3 +3,4 @@ __pycache__/
 data/state.json
 .env
 *.tmp
+content/*.mp4

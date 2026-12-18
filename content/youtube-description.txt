@@ -1,0 +1,14 @@
+Title: My Agent Remembered Every Objection With Hindsight
+
+Same question, asked two ways. With memory off, the agent gives generic sales advice. With Hindsight memory on, it recalls the LegacySuite pricing objection from a 3-week-old email, briefs the rep on every stakeholder, and drafts a follow-up around the real blocker.
+
+DealMemory — a sales agent with a separate Hindsight memory bank per deal:
+• Retain every call/email into the deal's bank
+• Recall before answering, briefing, or drafting
+• Memory Inspector shows every retained fact
+
+Article: https://dev.to/rehaanahmed742crypto/i-stopped-re-reading-crm-notes-thanks-to-hindsight-3cia
+Code: https://github.com/rehaanahmed742-crypto/deal-memory-agent
+Hindsight: https://github.com/vectorize-io/hindsight
+
+#AIAgents #AI #Hindsight #AgentMemory #LLM
